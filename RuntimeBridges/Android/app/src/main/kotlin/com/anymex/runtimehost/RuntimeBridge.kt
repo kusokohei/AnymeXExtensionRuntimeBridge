@@ -1535,7 +1535,10 @@ object RuntimeBridge {
             "season" to seasonNum,
             "scanlator" to it.scanlator,
             "description" to it.summary,
-            "memo" to it.summary
+            "memo" to it.summary,
+            // Keys expected by XEpisode.fromJson in the Dart side.
+            "thumbnail" to it.preview_url?.takeIf { url -> url.isNotBlank() },
+            "filler" to it.fillermark
         )
     }
 
