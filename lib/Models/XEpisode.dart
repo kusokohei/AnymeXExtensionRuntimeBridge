@@ -1,3 +1,26 @@
+String? _firstNonBlankString(Map<String, dynamic> json, List<String> keys) {
+  for (final key in keys) {
+    final value = json[key]?.toString();
+    if (value != null && value.trim().isNotEmpty) return value;
+  }
+  return null;
+}
+
+bool? _parseOptionalBool(dynamic value) {
+  if (value == null) return null;
+  if (value is bool) return value;
+  if (value is num) return value != 0;
+  final normalized = value.toString().trim().toLowerCase();
+  if (normalized.isEmpty) return null;
+  if (normalized == 'true' || normalized == '1' || normalized == 'yes') {
+    return true;
+  }
+  if (normalized == 'false' || normalized == '0' || normalized == 'no') {
+    return false;
+  }
+  return null;
+}
+
 class XEpisode {
   String? url;
   String? name;
@@ -80,10 +103,13 @@ class XEpisode {
               ? parsedScanlators.join(', ')
               : null),
       scanlators: parsedScanlators,
-      thumbnail: json['thumbnail']?.toString(),
-      description: json['description'],
-      memo: json['memo']?.toString() ?? json['description']?.toString(),
-      filler: json['filler'],
+      thumbnail: _firstNonBlankString(
+        json,
+        ['thumbnail', 'preview_url', 'previewUrl'],
+      ),
+      description: _firstNonBlankString(json, ['description', 'summary']),
+      memo: _firstNonBlankString(json, ['memo', 'description', 'summary']),
+      filler: _parseOptionalBool(json['filler'] ?? json['fillermark']),
       volume: json['volume']?.toString(),
       number: rawNumber,
       language: json['language']?.toString(),

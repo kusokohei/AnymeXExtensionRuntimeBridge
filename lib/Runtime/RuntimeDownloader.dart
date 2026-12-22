@@ -33,12 +33,12 @@ class BridgeChannelMetadata {
     final apkUrl = rawApkUrl.isNotEmpty
         ? rawApkUrl
         : (version.isNotEmpty
-            ? 'https://github.com/RyanYuuki/AnymeXExtensionRuntimeBridge/releases/download/$version/anymex_runtime_host.apk'
+            ? 'https://github.com/kusokohei/AnymeXExtensionRuntimeBridge/releases/download/$version/anymex_runtime_host.apk'
             : RuntimeDownloader.androidApkUrl);
     final jarUrl = rawJarUrl.isNotEmpty
         ? rawJarUrl
         : (version.isNotEmpty
-            ? 'https://github.com/RyanYuuki/AnymeXExtensionRuntimeBridge/releases/download/$version/anymex_desktop_runtime.jar'
+            ? 'https://github.com/kusokohei/AnymeXExtensionRuntimeBridge/releases/download/$version/anymex_desktop_runtime.jar'
             : RuntimeDownloader.desktopJarUrl);
 
     return BridgeChannelMetadata(
@@ -60,11 +60,11 @@ class RuntimeDownloader {
   final _client = http.Client();
 
   static const String metadataJsonUrl =
-      "https://raw.githubusercontent.com/RyanYuuki/AnymeXExtensionRuntimeBridge/main/metadata.json";
+      "https://raw.githubusercontent.com/kusokohei/AnymeXExtensionRuntimeBridge/main/metadata.json";
   static const String androidApkUrl =
-      "https://github.com/RyanYuuki/AnymeXExtensionRuntimeBridge/releases/latest/download/anymex_runtime_host.apk";
+      "https://github.com/kusokohei/AnymeXExtensionRuntimeBridge/releases/latest/download/anymex_runtime_host.apk";
   static const String desktopJarUrl =
-      "https://github.com/RyanYuuki/AnymeXExtensionRuntimeBridge/releases/latest/download/anymex_desktop_runtime.jar";
+      "https://github.com/kusokohei/AnymeXExtensionRuntimeBridge/releases/latest/download/anymex_desktop_runtime.jar";
   static const String dex2jarUrl =
       "https://github.com/pxb1988/dex2jar/releases/download/v2.4/dex-tools-v2.4.zip";
 

@@ -32,6 +32,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -141,7 +145,7 @@ jobs:
           PREV_TAG: ${{ steps.resolve_version.outputs.prev_tag }}
         run: |
           {
-            echo "# ⚠️ Important"
+            echo "# Important"
             echo "**Please restart the app after installing this update to ensure all changes take effect.**"
             if [ -n "$IMPORTANT_INFO" ]; then
               echo "**${IMPORTANT_INFO}**"
@@ -161,19 +165,19 @@ jobs:
               FIXES=$(git log "$RANGE" --pretty=format:"- %s (%h)" --no-merges | grep -vE '^- feat(\([^)]+\))?:' | grep -vE '^- chore\(release\):' || true)
 
               if [ -n "$FEATURES" ]; then
-                echo "## ✨ Features"
+                echo "## Features"
                 printf '%s\n' "$FEATURES"
                 echo ""
               fi
 
               if [ -n "$FIXES" ]; then
-                echo "## 🛠️ Fixes & Improvements"
+                echo "## Fixes & Improvements"
                 printf '%s\n' "$FIXES"
                 echo ""
               fi
 
               if [ -z "$FEATURES" ] && [ -z "$FIXES" ]; then
-                echo "## 🛠️ Improvements & Fixes"
+                echo "## Improvements & Fixes"
                 echo "- No code changes since ${PREV_TAG:-initial commit}."
                 echo ""
               fi
